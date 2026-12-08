@@ -11,7 +11,7 @@ form:
   - global_mem
   - bc_num_hours
   - pytorch_module
-  - working_dir
+  - uri
   - global_enable_debug
   - global_default_values
 attributes:
@@ -23,10 +23,10 @@ attributes:
       - [
           '2.8.0'
         ]
-  working_dir:
+  uri:
     widget: "path_selector"
-    label: "Tracking URI directory"
+    label: "Tracking URI"
     data-target-file-type: both # Valid values are: files, dirs, or both
     readonly: false
-    help: "Select your notebook or project directory; defaults to $HOME"
+    help: "Select your mlflow tracking database or directory; defaults to $HOME/mlflow.db"
 
