@@ -1,22 +1,19 @@
 #!/usr/bin/env bash
 
 <%
-notebook_path = ''
-working_dir = Pathname.new(context.working_dir)
-sandbox=''
-if ! working_dir.exist?
-    working_dir = Pathname.new(ENV['HOME'])
-elsif working_dir.file?
-    notebook_path = working_dir
-    working_dir = working_dir.parent
+uri = Pathname.new(context.uri)
+if ! uri.exist?
+    uri = "sqlite:///#{ENV['HOME']}/mlflow.db"
+elsif uri.file?
+    uri = "sqlite:///#{uri}"
+elsif uri.directory?
+    uri = "file://#{uri}"
 end
 %>
 
 
 # Clean the environment
 module purge
-
-cd <%= working_dir.to_s %>
 
 module restore
 
@@ -32,4 +29,4 @@ module load pytorch/<%= context.pytorch_module %>
 
 set -x
 export MLFLOW_STATIC_PREFIX=/node/${host}/${port}
-mlflow server -h 0.0.0.0 -p ${port} --allowed-hosts ${HOSTNAME}.ten.osc.edu:*
+mlflow server -h 0.0.0.0 -p ${port} --allowed-hosts ${HOSTNAME}.ten.osc.edu:* --backend-store-uri <%= uri.to_s %>
